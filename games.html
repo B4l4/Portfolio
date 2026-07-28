@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Game Zone 🎮 | Portfolio Mini-Games</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="game-zone.css">
+</head>
+<body class="game-zone-body">
+
+  <!-- Fixed Glassmorphism Header -->
+  <header class="gz-header">
+    <div class="gz-nav-container">
+      <a href="index.html#home" class="gz-logo">LB<span>.</span></a>
+      <nav class="gz-nav-links">
+        <a href="index.html#home">Home</a>
+        <a href="index.html#about">About</a>
+        <a href="games.html" class="active-link">Game Zone 🎮</a>
+      </nav>
+      <a href="index.html" class="gz-btn-back">← Main Portfolio</a>
+    </div>
+  </header>
+
+  <main class="gz-main-content">
+    
+    <!-- Hero / Eyebrow Header Section -->
+    <section class="gz-hero-section">
+      <div class="gz-status-eyebrow">
+        <span class="gz-live-indicator"></span>
+        <span class="gz-status-text">Interactive Terminal & Bot Sandbox</span>
+      </div>
+      <h1 class="gz-title">Dev Arcade <span>Game Zone</span></h1>
+      <p class="gz-subtitle">Take a break from looking at my code. Test your skills against my AI bots in three classic mini-games!</p>
+    </section>
+
+    <!-- Game Selector Navigation Tabs -->
+    <div class="gz-selector-bar">
+      <button class="gz-tab-btn active" onclick="switchGame('tic-tac-toe', this)">
+        <span class="tab-icon">❌⭕</span> Tic-Tac-Toe
+      </button>
+      <button class="gz-tab-btn" onclick="switchGame('rps', this)">
+        <span class="tab-icon">✊✋✌️</span> Rock Paper Scissors
+      </button>
+      <button class="gz-tab-btn" onclick="switchGame('guess-number', this)">
+        <span class="tab-icon">🎯</span> Guess Number
+      </button>
+    </div>
+
+    <!-- GAME 1: TIC-TAC-TOE -->
+    <section id="tic-tac-toe" class="gz-card game-container active">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">tic_tac_toe.exe --vs-bot</div>
+      </div>
+      
+      <div class="game-card-body">
+        <div class="gz-status-badge" id="ttt-status">Your turn (Player X)</div>
+        
+        <div class="ttt-grid">
+          <button class="ttt-cell" data-index="0"></button>
+          <button class="ttt-cell" data-index="1"></button>
+          <button class="ttt-cell" data-index="2"></button>
+          <button class="ttt-cell" data-index="3"></button>
+          <button class="ttt-cell" data-index="4"></button>
+          <button class="ttt-cell" data-index="5"></button>
+          <button class="ttt-cell" data-index="6"></button>
+          <button class="ttt-cell" data-index="7"></button>
+          <button class="ttt-cell" data-index="8"></button>
+        </div>
+
+        <button class="gz-btn-restart" id="ttt-restart-btn">Restart Game</button>
+      </div>
+    </section>
+
+    <!-- GAME 2: ROCK PAPER SCISSORS -->
+    <section id="rps" class="gz-card game-container">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">rock_paper_scissors.sh</div>
+      </div>
+      
+      <div class="game-card-body">
+        <div class="gz-status-badge" id="rps-status">Choose your weapon!</div>
+        
+        <div class="rps-choices">
+          <button class="rps-btn" data-choice="rock">✊</button>
+          <button class="rps-btn" data-choice="paper">✋</button>
+          <button class="rps-btn" data-choice="scissors">✌️</button>
+        </div>
+
+        <div class="rps-result-box" id="rps-result-box">
+          <div class="rps-matchup">
+            <div>You: <span id="rps-user-choice">?</span></div>
+            <div class="vs-divider">VS</div>
+            <div>Bot: <span id="rps-bot-choice">?</span></div>
+          </div>
+          <div class="rps-outcome" id="rps-outcome-text">First to move starts the round!</div>
+        </div>
+
+        <button class="gz-btn-restart" id="rps-reset-btn">Reset Score / View</button>
+      </div>
+    </section>
+
+    <!-- GAME 3: GUESS NUMBER -->
+    <section id="guess-number" class="gz-card game-container">
+      <div class="terminal-header">
+        <div class="terminal-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="terminal-title">number_guesser.py</div>
+      </div>
+      
+      <div class="game-card-body">
+        <div class="gz-status-badge" id="gn-status">Guess a number between 1 and 50</div>
+        
+        <div class="gn-input-wrapper">
+          <input type="number" id="gn-input" placeholder="1-50" min="1" max="50">
+          <button id="gn-submit-btn" class="gz-btn-action">Submit Guess</button>
+        </div>
+
+        <div class="gn-feedback-box">
+          <div class="gn-feedback" id="gn-feedback">Awaiting input...</div>
+          <div class="gn-attempts" id="gn-attempts">Attempts: <span>0</span></div>
+        </div>
+
+        <button class="gz-btn-restart" id="gn-new-btn">New Game</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="game-zone.js"></script>
+</body>
+</html>
