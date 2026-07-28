@@ -292,18 +292,258 @@ footer span{color:var(--red);}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
 .reveal.show{opacity:1;transform:translateY(0);}
 
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr;padding-top:150px;}
-  .photo-frame{margin:0 auto 24px;}
-  .about-grid{grid-template-columns:1fr;}
-  .nav-links{
-    position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;
-    padding:20px 32px;gap:18px;border-bottom:1px solid var(--line);
-    transform:translateY(-130%);transition:transform .3s;
-  }
-  .nav-links.open{transform:translateY(0);}
-  .burger{display:flex;}
-  .nav-cta{display:none;}
-  section{padding:80px 0;}
-  .skills-row{grid-template-columns:40px 1fr auto;}
+/* ===============================
+   Tablet (992px)
+================================*/
+@media (max-width:992px){
+
+.wrap{
+    padding:0 20px;
+}
+
+.hero{
+    grid-template-columns:1fr;
+    text-align:center;
+    gap:40px;
+    padding:150px 0 80px;
+}
+
+.hero p.bio{
+    max-width:100%;
+    margin:auto auto 30px;
+}
+
+.btn-row{
+    justify-content:center;
+}
+
+.photo-frame{
+    margin:0 auto 30px;
+}
+
+.about-grid{
+    grid-template-columns:1fr;
+    gap:40px;
+}
+
+.journey-grid{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* ===============================
+   Mobile (768px)
+================================*/
+@media (max-width:768px){
+
+.wrap{
+    padding:0 18px;
+}
+
+nav{
+    padding:16px 18px;
+}
+
+.burger{
+    display:flex;
+}
+
+.nav-cta{
+    display:none;
+}
+
+.nav-links{
+    position:fixed;
+    top:70px;
+    left:0;
+    width:100%;
+    background:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    padding:30px 20px;
+    border-top:1px solid var(--line);
+    box-shadow:0 8px 20px rgba(0,0,0,.08);
+
+    transform:translateY(-150%);
+    transition:.3s;
+    z-index:999;
+}
+
+.nav-links.open{
+    transform:translateY(0);
+}
+
+.hero{
+    padding-top:130px;
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.role-line{
+    font-size:15px;
+}
+
+section{
+    padding:70px 0;
+}
+
+.about-grid,
+.contact-grid,
+.projects-grid{
+    grid-template-columns:1fr;
+}
+
+.journey-grid{
+    grid-template-columns:1fr;
+}
+
+.skills-row{
+    grid-template-columns:40px 1fr;
+    row-gap:10px;
+}
+
+.skills-row .cat{
+    justify-self:start;
+}
+
+.timeline{
+    padding-left:28px;
+}
+
+.timeline-item::before{
+    left:-35px;
+}
+
+.form-row{
+    grid-template-columns:1fr;
+}
+
+.contact-form{
+    padding:24px;
+}
+
+}
+
+/* ===============================
+   Small Phones (576px)
+================================*/
+@media (max-width:576px){
+
+.wrap{
+    padding:0 15px;
+}
+
+nav{
+    padding:15px;
+}
+
+.logo{
+    font-size:16px;
+}
+
+.hero{
+    gap:30px;
+    padding-top:120px;
+}
+
+.hero h1{
+    font-size:34px;
+    line-height:1.15;
+}
+
+.hero p.bio{
+    font-size:15px;
+}
+
+.photo-frame{
+    width:120px;
+    height:120px;
+}
+
+.btn-row{
+    flex-direction:column;
+    align-items:center;
+}
+
+.btn{
+    width:100%;
+    justify-content:center;
+}
+
+.terminal-body{
+    padding:18px;
+    font-size:12px;
+}
+
+.journey-card,
+.project-card,
+.contact-card{
+    padding:20px;
+}
+
+.skills-row{
+    grid-template-columns:1fr;
+    text-align:left;
+}
+
+.skills-row .id{
+    font-weight:700;
+}
+
+.skills-row .cat{
+    justify-self:start;
+}
+
+.timeline{
+    padding-left:22px;
+}
+
+.timeline-item::before{
+    left:-28px;
+    width:12px;
+    height:12px;
+}
+
+.contact-form{
+    padding:18px;
+}
+
+section{
+    padding:60px 0;
+}
+
+}
+
+/* ===============================
+   Very Small Phones (400px)
+================================*/
+@media (max-width:400px){
+
+.hero h1{
+    font-size:30px;
+}
+
+.section-head h2{
+    font-size:28px;
+}
+
+.btn{
+    font-size:13px;
+    padding:12px 18px;
+}
+
+.photo-frame{
+    width:100px;
+    height:100px;
+}
+
+.terminal-body{
+    font-size:11px;
+}
+
 }
