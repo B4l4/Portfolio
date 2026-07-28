@@ -25,7 +25,7 @@ body{
 a{text-decoration:none;color:inherit;}
 ul{list-style:none;}
 img{max-width:100%;display:block;}
-.wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+.wrap{max-width:540px;margin:0 auto;padding:0 32px;}
 section{padding:120px 0;}
 h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.02em;}
 .eyebrow{
