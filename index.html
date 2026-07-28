@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lachhuman Bhandari — Computer Science Student &amp; Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#003893;
+    --blue-dark:#00256b;
+    --red:#DC143C;
+    --red-dark:#b30f30;
+    --white:#ffffff;
+    --ink:#12121c;
+    --ink-soft:#4b4f5c;
+    --bg-soft:#f5f6fa;
+    --line:#e4e6ee;
+    --radius:14px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--font-body);
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  section{padding:120px 0;}
+  h1,h2,h3{font-family:var(--font-display);letter-spacing:-0.02em;}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--red);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:18px;
+    font-weight:500;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block;animation:blink 1.6s infinite;}
+  @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.25;}}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(28px,4vw,40px);font-weight:700;color:var(--ink);}
+  .section-head p{margin-top:14px;color:var(--ink-soft);font-size:16px;}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 32px;max-width:1120px;margin:0 auto;}
+  .logo{
+    font-family:var(--font-mono);
+    font-weight:600;
+    font-size:18px;
+    display:flex;align-items:center;gap:2px;
+  }
+  .logo span{color:var(--red);}
+  .nav-links{display:flex;gap:36px;}
+  .nav-links a{
+    font-size:14px;font-weight:500;color:var(--ink-soft);
+    position:relative;padding:4px 0;
+    transition:color .2s;
+  }
+  .nav-links a:hover, .nav-links a.active{color:var(--blue);}
+  .nav-links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;
+    background:linear-gradient(90deg,var(--blue),var(--red));
+    transition:width .25s;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+  .nav-cta{
+    font-family:var(--font-mono);font-size:13px;font-weight:500;
+    background:var(--ink);color:#fff;padding:9px 18px;border-radius:8px;
+    transition:background .2s;
+  }
+  .nav-cta:hover{background:var(--blue);}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .burger span{width:24px;height:2px;background:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:180px 0 100px;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+    position:relative;
+  }
+  .hero::before{
+    content:"";position:absolute;top:-80px;right:-160px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(0,56,147,0.08),transparent 70%);
+    z-index:-1;
+  }
+  .hero h1{
+    font-size:clamp(38px,5.4vw,64px);
+    font-weight:700;
+    line-height:1.05;
+    margin-bottom:20px;
+  }
+  .hero h1 .accent{
+    background:linear-gradient(90deg,var(--blue),var(--red));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .role-line{
+    font-family:var(--font-mono);
+    font-size:16px;
+    color:var(--blue);
+    margin-bottom:22px;
+    min-height:24px;
+  }
+  .role-line .cursor{display:inline-block;width:2px;background:var(--red);margin-left:2px;animation:blink 0.9s infinite;}
+  .hero p.bio{color:var(--ink-soft);font-size:16px;max-width:520px;margin-bottom:34px;}
+  .btn-row{display:flex;gap:16px;flex-wrap:wrap;}
+  .btn{
+    padding:13px 26px;border-radius:9px;font-weight:600;font-size:14px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .2s, box-shadow .2s;
+  }
+  .btn-primary{background:var(--blue);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,56,147,0.28);}
+  .btn-outline{border:1.5px solid var(--line);color:var(--ink);}
+  .btn-outline:hover{border-color:var(--red);color:var(--red);transform:translateY(-2px);}
+
+  /* terminal card */
+  .terminal{
+    background:var(--ink);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 30px 60px -20px rgba(0,0,0,0.35);
+    border:1px solid #23233a;
+  }
+  .terminal-bar{
+    display:flex;align-items:center;gap:7px;
+    padding:12px 16px;background:#1a1a2b;border-bottom:1px solid #2a2a40;
+  }
+  .terminal-bar span{width:11px;height:11px;border-radius:50%;}
+  .terminal-bar span:nth-child(1){background:#ff5f56;}
+  .terminal-bar span:nth-child(2){background:#ffbd2e;}
+  .terminal-bar span:nth-child(3){background:#27c93f;}
+  .terminal-body{
+    padding:24px;font-family:var(--font-mono);font-size:13.5px;color:#c9d1e0;
+  }
+  .terminal-body .line{margin-bottom:10px;}
+  .terminal-body .prompt{color:#27c93f;}
+  .terminal-body .key{color:#7aa2ff;}
+  .terminal-body .val{color:#ffbd2e;}
+  .terminal-body .comment{color:#5c6379;}
+
+  /* ---------- About / Journey ---------- */
+  .about{background:var(--bg-soft);}
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:56px;align-items:start;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;font-size:16px;}
+  .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .journey-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;transition:transform .25s, box-shadow .25s, border-color .25s;
+  }
+  .journey-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px -12px rgba(20,20,40,0.12);border-color:transparent;}
+  .journey-card .num{font-family:var(--font-mono);font-size:12px;color:var(--red);margin-bottom:10px;display:block;}
+  .journey-card h3{font-size:17px;margin-bottom:8px;color:var(--ink);}
+  .journey-card p{font-size:14px;color:var(--ink-soft);}
+  .journey-card:nth-child(odd) .num{color:var(--blue);}
+
+  /* ---------- Education ---------- */
+  .timeline{border-left:2px solid var(--line);padding-left:36px;position:relative;max-width:720px;}
+  .timeline-item{position:relative;padding-bottom:6px;}
+  .timeline-item::before{
+    content:"";position:absolute;left:-42px;top:4px;width:14px;height:14px;border-radius:50%;
+    background:var(--white);border:3px solid var(--blue);
+  }
+  .timeline-item .badge{
+    font-family:var(--font-mono);font-size:12px;color:var(--red);margin-bottom:8px;display:inline-block;
+  }
+  .timeline-item h3{font-size:21px;margin-bottom:6px;}
+  .timeline-item .meta{color:var(--ink-soft);font-size:14.5px;}
+  .edit-note{
+    margin-top:14px;font-size:13px;font-family:var(--font-mono);color:var(--blue);
+    background:#eef3ff;display:inline-block;padding:6px 12px;border-radius:7px;
+  }
+
+  /* ---------- Skills ---------- */
+  .skills-table{
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  .skills-row{
+    display:grid;grid-template-columns:56px 1fr 180px;align-items:center;
+    padding:16px 22px;border-bottom:1px solid var(--line);
+    font-size:14.5px;transition:background .2s;
+  }
+  .skills-row:last-child{border-bottom:none;}
+  .skills-row:hover{background:var(--bg-soft);}
+  .skills-row.head{
+    background:var(--ink);color:#fff;font-family:var(--font-mono);font-size:12px;
+    text-transform:uppercase;letter-spacing:0.06em;
+  }
+  .skills-row .id{font-family:var(--font-mono);color:var(--ink-soft);font-size:13px;}
+  .skills-row.head .id{color:#9aa0b4;}
+  .skills-row .cat{
+    justify-self:end;font-family:var(--font-mono);font-size:11.5px;padding:4px 10px;border-radius:6px;
+    background:var(--bg-soft);color:var(--blue);
+  }
+  .skills-row .cat.red{color:var(--red);}
+
+  /* ---------- Projects ---------- */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+  .project-card{
+    border:1px solid var(--line);border-radius:var(--radius);padding:28px;
+    background:linear-gradient(180deg,#fff, #fbfbfe);
+    transition:transform .25s, box-shadow .25s;
+  }
+  .project-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px -14px rgba(20,20,40,0.15);}
+  .project-card .tag{
+    font-family:var(--font-mono);font-size:11px;color:var(--red);
+    background:#fdeef1;padding:4px 10px;border-radius:6px;display:inline-block;margin-bottom:14px;
+  }
+  .project-card h3{font-size:19px;margin-bottom:10px;}
+  .project-card p{color:var(--ink-soft);font-size:14.5px;}
+  .project-card.placeholder{
+    display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+    border-style:dashed;color:var(--ink-soft);
+  }
+  .project-card.placeholder .tag{background:var(--bg-soft);color:var(--ink-soft);}
+
+  /* ---------- Contact ---------- */
+  .contact{background:var(--ink);color:#fff;}
+  .contact .section-head h2{color:#fff;}
+  .contact .section-head p{color:#a9adc0;}
+  .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+  .contact-card{
+    border:1px solid #2a2a40;border-radius:var(--radius);padding:24px;
+    background:#181829;transition:border-color .25s, transform .25s;
+  }
+  .contact-card:hover{border-color:var(--red);transform:translateY(-4px);}
+  .contact-card .lbl{font-family:var(--font-mono);font-size:11.5px;color:#8388a3;margin-bottom:10px;display:block;}
+  .contact-card .val{font-size:15px;font-weight:500;word-break:break-word;}
+
+  footer{
+    background:var(--ink);color:#8388a3;text-align:center;padding:26px 0;
+    border-top:1px solid #23233a;font-size:13px;font-family:var(--font-mono);
+  }
+  footer span{color:var(--red);}
+
+  /* ---------- Contact form ---------- */
+  .contact-form{
+    margin-top:36px;border:1px solid #2a2a40;border-radius:var(--radius);
+    background:#181829;padding:32px;
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  .form-field{margin-bottom:18px;display:flex;flex-direction:column;}
+  .form-field label{
+    font-family:var(--font-mono);font-size:11.5px;color:#8388a3;margin-bottom:8px;
+  }
+  .form-field input, .form-field textarea{
+    background:#12121f;border:1px solid #2a2a40;border-radius:8px;
+    padding:12px 14px;color:#fff;font-family:var(--font-body);font-size:14.5px;
+    resize:vertical;transition:border-color .2s;
+  }
+  .form-field input:focus, .form-field textarea:focus{
+    outline:none;border-color:var(--blue);
+  }
+  .contact-form .btn-primary{border:none;cursor:pointer;font-family:var(--font-body);}
+  .form-status{
+    margin-top:14px;font-family:var(--font-mono);font-size:13px;min-height:18px;
+  }
+  .form-status.ok{color:#27c93f;}
+  .form-status.err{color:var(--red);}
+  @media(max-width:600px){
+    .form-row{grid-template-columns:1fr;}
+    .contact-form{padding:22px;}
+  }
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;padding-top:150px;}
+    .about-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;background:#fff;flex-direction:column;
+      padding:20px 32px;gap:18px;border-bottom:1px solid var(--line);
+      transform:translateY(-130%);transition:transform .3s;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .burger{display:flex;}
+    .nav-cta{display:none;}
+    section{padding:80px 0;}
+    .skills-row{grid-template-columns:40px 1fr auto;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="#home" class="logo">LB<span>.</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+    <button class="burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="wrap" style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:48px;align-items:center;grid-column:1/-1;">
+      <div>
+        <div class="eyebrow">$ whoami</div>
+        <h1>Hi, I'm <span class="accent">Lachhuman Bhandari</span></h1>
+        <div class="role-line" id="typedRole"></div>
+        <p class="bio">I am a Computer Science student with a strong interest in web development, database management, and software development. I enjoy building practical projects, learning new technologies, and solving real-world problems through technology while continuously improving my technical skills.</p>
+        <div class="btn-row">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar"><span></span><span></span><span></span></div>
+        <div class="terminal-body">
+          <div class="line"><span class="prompt">&gt;</span> <span class="key">const</span> developer = {</div>
+          <div class="line">&nbsp;&nbsp;name: <span class="val">"Lachhuman Bhandari"</span>,</div>
+          <div class="line">&nbsp;&nbsp;role: <span class="val">"CS Student & Web Developer"</span>,</div>
+          <div class="line">&nbsp;&nbsp;stack: [<span class="val">"HTML"</span>, <span class="val">"CSS"</span>, <span class="val">"JS"</span>, <span class="val">"PHP"</span>, <span class="val">"MySQL"</span>],</div>
+          <div class="line">&nbsp;&nbsp;focus: <span class="val">"databases & the web"</span>,</div>
+          <div class="line">&nbsp;&nbsp;available: <span class="val" style="color:#27c93f;">true</span></div>
+          <div class="line">};</div>
+          <div class="line comment">// building things one commit at a time</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <div class="eyebrow">$ cat about.md</div>
+          <h2 style="font-size:clamp(26px,3.6vw,34px);margin-bottom:18px;">My Journey</h2>
+          <div class="about-text">
+            <p>My path into tech started with curiosity about how software and websites actually work — and it grew into a genuine passion for building things that solve real problems.</p>
+            <p>Today I focus on web development and database design, and I'm always looking for the next project or technology to learn.</p>
+          </div>
+        </div>
+        <div class="journey-grid">
+          <div class="journey-card reveal">
+            <span class="num">01</span>
+            <h3>Problem Solving</h3>
+            <p>I enjoy analyzing challenges and developing efficient, practical solutions using programming and database technologies.</p>
+          </div>
+          <div class="journey-card reveal">
+            <span class="num">02</span>
+            <h3>Continuous Learning</h3>
+            <p>I am passionate about learning modern web technologies, programming languages, and software development practices to expand my knowledge.</p>
+          </div>
+          <div class="journey-card reveal">
+            <span class="num">03</span>
+            <h3>Project Development</h3>
+            <p>I love turning ideas into functional applications, from portfolio websites to database systems and personal projects.</p>
+          </div>
+          <div class="journey-card reveal">
+            <span class="num">04</span>
+            <h3>Team Collaboration</h3>
+            <p>I believe effective communication and teamwork are essential for creating successful software and achieving shared goals.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">$ ls education/</div>
+        <h2>Education</h2>
+      </div>
+      <div class="timeline reveal">
+        <div class="timeline-item" style="margin-bottom:36px;">
+          <span class="badge">CURRENTLY PURSUING</span>
+          <h3>BSc. CSIT (Computer Science &amp; Information Technology)</h3>
+          <p class="meta">Mid West University · 4th Semester</p>
+        </div>
+        <div class="timeline-item">
+          <span class="badge">+2 / HIGHER SECONDARY</span>
+          <h3>+2 in Mathematics &amp; Computer Science</h3>
+          <p class="meta">The Times International College, Kathmandu</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="about" id="skills">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">$ SELECT * FROM skills</div>
+        <h2>Skills</h2>
+      </div>
+      <div class="skills-table reveal">
+        <div class="skills-row head">
+          <span>id</span><span>skill</span><span style="justify-self:end;">category</span>
+        </div>
+        <div class="skills-row"><span class="id">01</span><span>HTML5</span><span class="cat">Web</span></div>
+        <div class="skills-row"><span class="id">02</span><span>CSS3</span><span class="cat">Web</span></div>
+        <div class="skills-row"><span class="id">03</span><span>JavaScript</span><span class="cat">Web</span></div>
+        <div class="skills-row"><span class="id">04</span><span>PHP</span><span class="cat red">Backend</span></div>
+        <div class="skills-row"><span class="id">05</span><span>MySQL</span><span class="cat red">Database</span></div>
+        <div class="skills-row"><span class="id">06</span><span>SQL</span><span class="cat red">Database</span></div>
+        <div class="skills-row"><span class="id">07</span><span>Database Design</span><span class="cat red">Database</span></div>
+        <div class="skills-row"><span class="id">08</span><span>Git &amp; GitHub</span><span class="cat">Tools</span></div>
+        <div class="skills-row"><span class="id">09</span><span>Responsive Web Design</span><span class="cat">Web</span></div>
+        <div class="skills-row"><span class="id">10</span><span>Problem Solving</span><span class="cat">Core</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">$ ls projects/</div>
+        <h2>Projects</h2>
+      </div>
+      <div class="projects-grid reveal">
+        <div class="project-card placeholder">
+          <span class="tag">+ Add project</span>
+          <h3 style="color:var(--ink-soft);">More projects coming soon</h3>
+          <p>Swap this card out for your next portfolio website, database system, or personal project.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">$ ping lachhuman</div>
+        <h2>Let's Connect</h2>
+        <p>Have a project in mind, or just want to talk tech? Reach out through any of the channels below.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <a class="contact-card" href="mailto:lachhumanbhandari123@gmail.com">
+          <span class="lbl">EMAIL</span>
+          <span class="val">lachhumanbhandari123@gmail.com</span>
+        </a>
+        <a class="contact-card" href="tel:+9779823242225">
+          <span class="lbl">PHONE</span>
+          <span class="val">+977-9823242225</span>
+        </a>
+        <a class="contact-card" href="https://github.com/B4l4" target="_blank" rel="noopener">
+          <span class="lbl">GITHUB</span>
+          <span class="val">github.com/B4l4</span>
+        </a>
+        <a class="contact-card" href="https://lachhuman.com.np" target="_blank" rel="noopener">
+          <span class="lbl">WEBSITE</span>
+          <span class="val">lachhuman.com.np</span>
+        </a>
+      </div>
+
+      <form id="contactForm" class="contact-form reveal">
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fromName">Name</label>
+            <input type="text" id="fromName" name="from_name" placeholder="Your name" required>
+          </div>
+          <div class="form-field">
+            <label for="replyTo">Email</label>
+            <input type="email" id="replyTo" name="reply_to" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or just say hi..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" id="sendBtn">Send Message</button>
+        <p id="formStatus" class="form-status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Lachhuman Bhandari <span>·</span> Built with HTML, CSS &amp; JS
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // EmailJS setup
+  (function(){
+    emailjs.init({ publicKey: "337uGdYbYKgG29sIn" });
+  })();
+
+  const contactForm = document.getElementById('contactForm');
+  const sendBtn = document.getElementById('sendBtn');
+  const formStatus = document.getElementById('formStatus');
+
+  contactForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    sendBtn.disabled = true;
+    sendBtn.textContent = "Sending...";
+    formStatus.textContent = "";
+    formStatus.className = "form-status";
+
+    emailjs.sendForm('service_3lhc4n1', 'template_3g9kkel', contactForm)
+      .then(function(){
+        formStatus.textContent = "Message sent — thanks for reaching out! I'll get back to you soon.";
+        formStatus.className = "form-status ok";
+        contactForm.reset();
+      })
+      .catch(function(error){
+        formStatus.textContent = "Something went wrong. Please try again or email me directly.";
+        formStatus.className = "form-status err";
+        console.error("EmailJS error:", error);
+      })
+      .finally(function(){
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send Message";
+      });
+  });
+
+  // Mobile nav toggle
+  const burger = document.getElementById('burger');
+  const navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Footer year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Typewriter effect for role line
+  const roles = [
+    "Computer Science Student",
+    "Web Developer",
+    "Database Enthusiast"
+  ];
+  const typedEl = document.getElementById('typedRole');
+  let roleIndex = 0, charIndex = 0, deleting = false;
+
+  function typeLoop(){
+    const current = roles[roleIndex];
+    if(!deleting){
+      charIndex++;
+      typedEl.innerHTML = current.slice(0, charIndex) + '<span class="cursor">&nbsp;</span>';
+      if(charIndex === current.length){
+        deleting = true;
+        setTimeout(typeLoop, 1400);
+        return;
+      }
+    } else {
+      charIndex--;
+      typedEl.innerHTML = current.slice(0, charIndex) + '<span class="cursor">&nbsp;</span>';
+      if(charIndex === 0){
+        deleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+    }
+    setTimeout(typeLoop, deleting ? 40 : 75);
+  }
+  typeLoop();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('show');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.15});
+  revealEls.forEach(el => io.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('main section, main > .hero');
+  const navA = document.querySelectorAll('.nav-links a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        navA.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+        if(link) link.classList.add('active');
+      }
+    });
+  }, {threshold: 0.4});
+  document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
