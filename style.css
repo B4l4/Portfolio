@@ -212,53 +212,20 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:18px 3
 /*--------MU NOTES -------------- */
 
 .mu-notes-btn{
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
     position: relative;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.75rem 1rem;
-    color: #b8b8c5;
-    font-family: "Space Grotesk", sans-serif;
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    border-radius: 10px;
-    transition: all .3s ease;
+    padding: 4px 0;
+    transition: color .25s ease;
 }
 
-/* Hover */
+/* Hover & Active */
 
-.mu-notes-btn:hover{
-    color: #ffffff;
-}
-
-/* Active */
-
+.mu-notes-btn:hover,
 .mu-notes-btn.active{
-    color: #ffffff;
+    color: var(--blue);
 }
-
-/* Gradient Underline */
-
-.mu-notes-btn::after{
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 100%;
-    height: 3px;
-    border-radius: 50px;
-    background: linear-gradient(90deg,#003893,#DC143C);
-    transform: scaleX(0);
-    transform-origin: center;
-    transition: transform .3s ease;
-}
-
-.mu-notes-btn:hover::after,
-.mu-notes-btn.active::after{
-    transform: scaleX(.7);
-}
-
 /* ---------- Skills ---------- */
 .skills-table{
   border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
