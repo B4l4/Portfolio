@@ -222,5 +222,21 @@
 <!-- Link to external JS file -->
 <script src="script.js"></script>
 
+<script>
+(function () {
+  const url = new URL(window.location.href);
+
+  if (url.searchParams.has("fbclid")) {
+    url.searchParams.delete("fbclid");
+
+    const newUrl =
+      url.pathname +
+      (url.search ? url.search : "") +
+      url.hash;
+
+    window.history.replaceState({}, document.title, newUrl);
+  }
+})();
+</script>
 </body>
 </html>
