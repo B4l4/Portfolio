@@ -213,49 +213,51 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:18px 3
 
 .mu-notes-btn{
     position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.75rem 1rem;
     color: #b8b8c5;
     font-family: "Space Grotesk", sans-serif;
+    font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
-    padding: .75rem 1rem;
     border-radius: 10px;
-    transition: .3s ease;
+    transition: all .3s ease;
 }
 
 /* Hover */
 
 .mu-notes-btn:hover{
-    color:#fff;
-    background:rgba(255,255,255,.05);
+    color: #ffffff;
 }
 
-/* Active Page */
+/* Active */
 
 .mu-notes-btn.active{
-    color:#fff;
-    background:linear-gradient(90deg,#003893,#DC143C);
-    box-shadow:0 8px 20px rgba(0,56,147,.25);
+    color: #ffffff;
 }
 
-/* Underline */
+/* Gradient Underline */
 
 .mu-notes-btn::after{
-    content:"";
-    position:absolute;
-    left:50%;
-    bottom:-6px;
-    width:0;
-    height:2px;
-    background:linear-gradient(90deg,#003893,#DC143C);
-    transition:.3s;
-    transform:translateX(-50%);
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 3px;
+    border-radius: 50px;
+    background: linear-gradient(90deg,#003893,#DC143C);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .3s ease;
 }
 
 .mu-notes-btn:hover::after,
 .mu-notes-btn.active::after{
-    width:70%;
+    transform: scaleX(.7);
 }
-
 
 /* ---------- Skills ---------- */
 .skills-table{
