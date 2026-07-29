@@ -84,32 +84,112 @@ function initTicTacToe() {
   }
 
   function botMove() {
-    if (!isGameActive) return;
+  if (!isGameActive) return;
 
-    const emptyIndices = board
-      .map((val, idx) => (val === '' ? idx : null))
-      .filter(val => val !== null);
+  const bestMove = getBestMove();
 
-    if (emptyIndices.length > 0) {
-      const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-      makeMove(randomIndex, 'O');
+  if (bestMove !== -1) {
+    makeMove(bestMove, 'O');
 
-      if (checkWin('O')) {
-        statusBadge.textContent = ' Bot Wins!';
-        statusBadge.style.borderColor = 'var(--primary-red)';
-        isGameActive = false;
-      } else if (isBoardFull()) {
-        statusBadge.textContent = 'Game Draw!';
-        statusBadge.style.borderColor = 'var(--text-muted)';
-        isGameActive = false;
-      } else {
-        statusBadge.textContent = 'Your turn (Player X)';
-        statusBadge.style.borderColor = 'var(--neon-cyan)';
-      }
+    if (checkWin('O')) {
+      statusBadge.textContent = '🤖 Bot Wins!';
+      statusBadge.style.borderColor = 'var(--primary-red)';
+      isGameActive = false;
+    } else if (isBoardFull()) {
+      statusBadge.textContent = 'Game Draw!';
+      statusBadge.style.borderColor = 'var(--text-muted)';
+      isGameActive = false;
+    } else {
+      statusBadge.textContent = 'Your turn (Player X)';
+      statusBadge.style.borderColor = 'var(--neon-cyan)';
     }
-    isBotThinking = false;
   }
 
+  isBotThinking = false;
+}
+function getBestMove() {
+  let bestScore = -Infinity;
+  let move = -1;
+
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === '') {
+      board[i] = 'O';
+
+      let score = minimax(board, 0, false);
+
+      board[i] = '';
+
+      if (score > bestScore) {
+        bestScore = score;
+        move = i;
+      }
+    }
+  }
+
+  return move;
+}
+
+function minimax(tempBoard, depth, isMaximizing) {
+  const result = checkWinner(tempBoard);
+
+  if (result === 'O') return 10 - depth;
+  if (result === 'X') return depth - 10;
+  if (result === 'draw') return 0;
+
+  if (isMaximizing) {
+    let bestScore = -Infinity;
+
+    for (let i = 0; i < 9; i++) {
+      if (tempBoard[i] === '') {
+        tempBoard[i] = 'O';
+
+        let score = minimax(tempBoard, depth + 1, false);
+
+        tempBoard[i] = '';
+
+        bestScore = Math.max(score, bestScore);
+      }
+    }
+
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
+
+    for (let i = 0; i < 9; i++) {
+      if (tempBoard[i] === '') {
+        tempBoard[i] = 'X';
+
+        let score = minimax(tempBoard, depth + 1, true);
+
+        tempBoard[i] = '';
+
+        bestScore = Math.min(score, bestScore);
+      }
+    }
+
+    return bestScore;
+  }
+}
+
+function checkWinner(tempBoard) {
+  for (const condition of winConditions) {
+    const [a, b, c] = condition;
+
+    if (
+      tempBoard[a] !== '' &&
+      tempBoard[a] === tempBoard[b] &&
+      tempBoard[b] === tempBoard[c]
+    ) {
+      return tempBoard[a];
+    }
+  }
+
+  if (!tempBoard.includes('')) {
+    return 'draw';
+  }
+
+  return null;
+}
   function makeMove(index, symbol) {
     board[index] = symbol;
     cells[index].textContent = symbol;
