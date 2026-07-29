@@ -83,113 +83,112 @@ function initTicTacToe() {
     }, 400);
   }
 
- function botMove() {
+  function botMove() {
   if (!isGameActive) return;
 
-  let move = -1;
+  const bestMove = getBestMove();
 
-  // 1. Win if possible
-  move = findWinningMove('O');
+  if (bestMove !== -1) {
+    makeMove(bestMove, 'O');
 
-  // 2. Block player
-  if (move === -1) {
-    move = findWinningMove('X');
-  }
-
-  // 3. Take center
-  if (move === -1 && board[4] === '') {
-    move = 4;
-  }
-
-  // 4. Take a random corner
-  if (move === -1) {
-    const corners = [0, 2, 6, 8].filter(i => board[i] === '');
-    if (corners.length > 0) {
-      move = corners[Math.floor(Math.random() * corners.length)];
+    if (checkWin('O')) {
+      statusBadge.textContent = '🤖 Bot Wins!';
+      statusBadge.style.borderColor = 'var(--primary-red)';
+      isGameActive = false;
+    } else if (isBoardFull()) {
+      statusBadge.textContent = 'Game Draw!';
+      statusBadge.style.borderColor = 'var(--text-muted)';
+      isGameActive = false;
+    } else {
+      statusBadge.textContent = 'Your turn (Player X)';
+      statusBadge.style.borderColor = 'var(--neon-cyan)';
     }
   }
 
-  // 5. End game → Play perfectly
-  if (move === -1 && board.filter(c => c === '').length <= 4) {
-    move = getBestMove();
+  isBotThinking = false;
+}
+function getBestMove() {
+  let bestScore = -Infinity;
+  let move = -1;
+
+  for (let i = 0; i < 9; i++) {
+    if (board[i] === '') {
+      board[i] = 'O';
+
+      let score = minimax(board, 0, false);
+
+      board[i] = '';
+
+      if (score > bestScore) {
+        bestScore = score;
+        move = i;
+      }
+    }
   }
 
-  // 6. Smart random move
-  if (move === -1) {
-    const empty = board
-      .map((v, i) => v === '' ? i : null)
-      .filter(v => v !== null);
+  return move;
+}
 
-    move = empty[Math.floor(Math.random() * empty.length)];
-  }
-   function initTicTacToe() {
+function minimax(tempBoard, depth, isMaximizing) {
+  const result = checkWinner(tempBoard);
 
-  // Variables
-  let board = [...];
+  if (result === 'O') return 10 - depth;
+  if (result === 'X') return depth - 10;
+  if (result === 'draw') return 0;
 
-  ...
+  if (isMaximizing) {
+    let bestScore = -Infinity;
 
-  function handleCellClick(cell) {
-    ...
-  }
+    for (let i = 0; i < 9; i++) {
+      if (tempBoard[i] === '') {
+        tempBoard[i] = 'O';
 
-  // 1️⃣ Replace with the new Hard botMove()
-  function botMove() {
-    ...
-  }
+        let score = minimax(tempBoard, depth + 1, false);
 
-  // 2️⃣ Add this helper function here
-  function findWinningMove(player) {
-    ...
-  }
+        tempBoard[i] = '';
 
-  // 3️⃣ Add these if using Hard + Minimax
-  function getBestMove() {
-    ...
-  }
+        bestScore = Math.max(score, bestScore);
+      }
+    }
 
-  function minimax(tempBoard, depth, isMaximizing) {
-    ...
-  }
+    return bestScore;
+  } else {
+    let bestScore = Infinity;
 
-  function checkWinner(tempBoard) {
-    ...
-  }
+    for (let i = 0; i < 9; i++) {
+      if (tempBoard[i] === '') {
+        tempBoard[i] = 'X';
 
-  // Existing functions
-  function makeMove(index, symbol) {
-    ...
-  }
+        let score = minimax(tempBoard, depth + 1, true);
 
-  function checkWin(player) {
-    ...
-  }
+        tempBoard[i] = '';
 
-  function isBoardFull() {
-    ...
-  }
+        bestScore = Math.min(score, bestScore);
+      }
+    }
 
-  function resetBoard() {
-    ...
+    return bestScore;
   }
 }
 
-  makeMove(move, 'O');
+function checkWinner(tempBoard) {
+  for (const condition of winConditions) {
+    const [a, b, c] = condition;
 
-  if (checkWin('O')) {
-    statusBadge.textContent = '🤖 Bot Wins!';
-    statusBadge.style.borderColor = 'var(--primary-red)';
-    isGameActive = false;
-  } else if (isBoardFull()) {
-    statusBadge.textContent = 'Game Draw!';
-    statusBadge.style.borderColor = 'var(--text-muted)';
-    isGameActive = false;
-  } else {
-    statusBadge.textContent = 'Your turn (Player X)';
-    statusBadge.style.borderColor = 'var(--neon-cyan)';
+    if (
+      tempBoard[a] !== '' &&
+      tempBoard[a] === tempBoard[b] &&
+      tempBoard[b] === tempBoard[c]
+    ) {
+      return tempBoard[a];
+    }
   }
 
-  isBotThinking = false;
+  if (!tempBoard.includes('')) {
+    return 'draw';
+  }
+
+  return null;
 }
   function makeMove(index, symbol) {
     board[index] = symbol;
