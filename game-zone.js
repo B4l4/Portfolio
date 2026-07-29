@@ -28,12 +28,13 @@ function switchGame(gameId, targetBtn) {
 
 
 /* ==========================================================================
-   Game 1: Tic-Tac-Toe AI
+   GAME 1: Tic-Tac-Toe AI (Easy, Medium, Hard Modes)
    ========================================================================== */
 function initTicTacToe() {
   const cells = document.querySelectorAll('.ttt-cell');
   const statusBadge = document.getElementById('ttt-status');
   const restartBtn = document.getElementById('ttt-restart-btn');
+  const difficultySelect = document.getElementById('ttt-difficulty');
 
   let board = ['', '', '', '', '', '', '', '', ''];
   let isGameActive = true;
@@ -59,14 +60,14 @@ function initTicTacToe() {
     // Player Move (X)
     makeMove(index, 'X');
 
-    if (checkWin('X')) {
+    if (checkWin(board, 'X')) {
       statusBadge.textContent = ' You Beat the Bot!';
       statusBadge.style.borderColor = 'var(--neon-cyan)';
       isGameActive = false;
       return;
     }
 
-    if (isBoardFull()) {
+    if (isBoardFull(board)) {
       statusBadge.textContent = 'Game Draw!';
       statusBadge.style.borderColor = 'var(--text-muted)';
       isGameActive = false;
@@ -86,19 +87,31 @@ function initTicTacToe() {
   function botMove() {
     if (!isGameActive) return;
 
-    const emptyIndices = board
-      .map((val, idx) => (val === '' ? idx : null))
-      .filter(val => val !== null);
+    const difficulty = difficultySelect ? difficultySelect.value : 'hard';
+    let bestMove = null;
 
-    if (emptyIndices.length > 0) {
-      const randomIndex = emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
-      makeMove(randomIndex, 'O');
+    if (difficulty === 'easy') {
+      bestMove = getRandomMove();
+    } else if (difficulty === 'medium') {
+      // 50% chance of optimal move, 50% random move
+      if (Math.random() < 0.5) {
+        bestMove = getRandomMove();
+      } else {
+        bestMove = findBestMove(board);
+      }
+    } else {
+      // Hard mode: Full strategic threat checks + Minimax algorithm
+      bestMove = findBestMove(board);
+    }
 
-      if (checkWin('O')) {
+    if (bestMove !== null) {
+      makeMove(bestMove, 'O');
+
+      if (checkWin(board, 'O')) {
         statusBadge.textContent = ' Bot Wins!';
         statusBadge.style.borderColor = 'var(--primary-red)';
         isGameActive = false;
-      } else if (isBoardFull()) {
+      } else if (isBoardFull(board)) {
         statusBadge.textContent = 'Game Draw!';
         statusBadge.style.borderColor = 'var(--text-muted)';
         isGameActive = false;
@@ -110,20 +123,108 @@ function initTicTacToe() {
     isBotThinking = false;
   }
 
+  function getRandomMove() {
+    const emptyIndices = board
+      .map((val, idx) => (val === '' ? idx : null))
+      .filter(val => val !== null);
+
+    if (emptyIndices.length > 0) {
+      return emptyIndices[Math.floor(Math.random() * emptyIndices.length)];
+    }
+    return null;
+  }
+
+  // --- Hard AI Logic (Minimax + Heuristics) ---
+  function findBestMove(currentBoard) {
+    // 1. Check if Bot can win in the next move
+    for (let i = 0; i < currentBoard.length; i++) {
+      if (currentBoard[i] === '') {
+        currentBoard[i] = 'O';
+        if (checkWin(currentBoard, 'O')) {
+          currentBoard[i] = '';
+          return i;
+        }
+        currentBoard[i] = '';
+      }
+    }
+
+    // 2. Check if Player is about to win, and block them
+    for (let i = 0; i < currentBoard.length; i++) {
+      if (currentBoard[i] === '') {
+        currentBoard[i] = 'X';
+        if (checkWin(currentBoard, 'X')) {
+          currentBoard[i] = '';
+          return i;
+        }
+        currentBoard[i] = '';
+      }
+    }
+
+    // 3. Take Center if available
+    if (currentBoard[4] === '') return 4;
+
+    // 4. Use Minimax for optimal remaining moves
+    let bestScore = -Infinity;
+    let move = null;
+
+    for (let i = 0; i < currentBoard.length; i++) {
+      if (currentBoard[i] === '') {
+        currentBoard[i] = 'O';
+        let score = minimax(currentBoard, 0, false);
+        currentBoard[i] = '';
+        if (score > bestScore) {
+          bestScore = score;
+          move = i;
+        }
+      }
+    }
+    return move;
+  }
+
+  function minimax(newBoard, depth, isMaximizing) {
+    if (checkWin(newBoard, 'O')) return 10 - depth;
+    if (checkWin(newBoard, 'X')) return depth - 10;
+    if (isBoardFull(newBoard)) return 0;
+
+    if (isMaximizing) {
+      let maxEval = -Infinity;
+      for (let i = 0; i < newBoard.length; i++) {
+        if (newBoard[i] === '') {
+          newBoard[i] = 'O';
+          let evaluation = minimax(newBoard, depth + 1, false);
+          newBoard[i] = '';
+          maxEval = Math.max(maxEval, evaluation);
+        }
+      }
+      return maxEval;
+    } else {
+      let minEval = Infinity;
+      for (let i = 0; i < newBoard.length; i++) {
+        if (newBoard[i] === '') {
+          newBoard[i] = 'X';
+          let evaluation = minimax(newBoard, depth + 1, true);
+          newBoard[i] = '';
+          minEval = Math.min(minEval, evaluation);
+        }
+      }
+      return minEval;
+    }
+  }
+
   function makeMove(index, symbol) {
     board[index] = symbol;
     cells[index].textContent = symbol;
     cells[index].classList.add(symbol.toLowerCase());
   }
 
-  function checkWin(player) {
+  function checkWin(currentBoard, player) {
     return winConditions.some(condition => {
-      return condition.every(index => board[index] === player);
+      return condition.every(index => currentBoard[index] === player);
     });
   }
 
-  function isBoardFull() {
-    return board.every(cell => cell !== '');
+  function isBoardFull(currentBoard) {
+    return currentBoard.every(cell => cell !== '');
   }
 
   function resetBoard() {
@@ -138,8 +239,6 @@ function initTicTacToe() {
     });
   }
 }
-
-
 /* ==========================================================================
    Game 2: Rock Paper Scissors AI
    ========================================================================== */
