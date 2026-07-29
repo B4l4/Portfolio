@@ -55,43 +55,43 @@
     </div>
 
     <!-- GAME 1: TIC-TAC-TOE -->
-    <section id="tic-tac-toe" class="gz-card game-container active">
-      <div class="terminal-header">
-        <div class="terminal-dots">
-          <span class="dot red"></span>
-          <span class="dot yellow"></span>
-          <span class="dot green"></span>
-        </div>
-      </div>
-      
-      <div class="game-card-body">
-        <div class="gz-status-badge" id="ttt-status">Your turn (Player X)</div>
-        
-        <!-- Add the difficulty selector right here -->
-        <div class="ttt-difficulty-wrapper" style="margin-bottom: 15px; text-align: center;">
-          <label for="ttt-difficulty" style="color: var(--text-muted); font-size: 0.9rem; margin-right: 8px;">Difficulty:</label>
-          <select id="ttt-difficulty" style="background: var(--bg-dark, #111); color: var(--text-main, #fff); border: 1px solid var(--border-color, #333); padding: 4px 8px; border-radius: 4px;">
-            <option value="easy">Easy</option>
-            <option value="medium">Medium</option>
-            <option value="hard" selected>Hard</option>
-          </select>
-        </div>
-        
-        <div class="ttt-grid">
-          <button class="ttt-cell" data-index="0"></button>
-          <button class="ttt-cell" data-index="1"></button>
-          <button class="ttt-cell" data-index="2"></button>
-          <button class="ttt-cell" data-index="3"></button>
-          <button class="ttt-cell" data-index="4"></button>
-          <button class="ttt-cell" data-index="5"></button>
-          <button class="ttt-cell" data-index="6"></button>
-          <button class="ttt-cell" data-index="7"></button>
-          <button class="ttt-cell" data-index="8"></button>
-        </div>
+<section id="tic-tac-toe" class="gz-card game-container active">
+  <div class="terminal-header">
+    <div class="terminal-dots">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+  </div>
+  
+  <div class="game-card-body">
+    <div class="gz-status-badge" id="ttt-status">Your turn (Player X)</div>
+    
+    <!-- Difficulty Selector Dropdown -->
+    <div class="ttt-difficulty-wrapper">
+      <label for="ttt-difficulty">Difficulty:</label>
+      <select id="ttt-difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard" selected>Hard</option>
+      </select>
+    </div>
+    
+    <div class="ttt-grid">
+      <button class="ttt-cell" data-index="0"></button>
+      <button class="ttt-cell" data-index="1"></button>
+      <button class="ttt-cell" data-index="2"></button>
+      <button class="ttt-cell" data-index="3"></button>
+      <button class="ttt-cell" data-index="4"></button>
+      <button class="ttt-cell" data-index="5"></button>
+      <button class="ttt-cell" data-index="6"></button>
+      <button class="ttt-cell" data-index="7"></button>
+      <button class="ttt-cell" data-index="8"></button>
+    </div>
 
-        <button class="gz-btn-restart" id="ttt-restart-btn">Restart Game</button>
-      </div>
-    </section>
+    <button class="gz-btn-restart" id="ttt-restart-btn">Restart Game</button>
+  </div>
+</section>
     <!-- GAME 2: ROCK PAPER SCISSORS -->
     <section id="rps" class="gz-card game-container">
       <div class="terminal-header">
