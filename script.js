@@ -96,3 +96,18 @@ const navObserver = new IntersectionObserver((entries) => {
   });
 }, {threshold: 0.4});
 document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+const muNotesBtn = document.querySelector(".mu-notes-btn");
+
+if (muNotesBtn) {
+
+    muNotesBtn.addEventListener("click", () => {
+
+        muNotesBtn.style.transform = "scale(.95)";
+
+        setTimeout(() => {
+            muNotesBtn.style.transform = "";
+        },150);
+
+    });
+
+}
