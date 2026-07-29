@@ -213,76 +213,50 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:18px 3
 
 .mu-notes-btn{
     position: relative;
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    padding: .65rem 1.15rem;
-    border-radius: 10px;
-    font-family: "JetBrains Mono", monospace;
-    font-size: .92rem;
+    color: #b8b8c5;
+    font-family: "Space Grotesk", sans-serif;
     font-weight: 600;
-    color: #ffffff;
     text-decoration: none;
-    background: linear-gradient(90deg,#003893,#DC143C);
-    overflow: hidden;
-    transition: all .35s ease;
-    box-shadow: 0 8px 18px rgba(0,56,147,.20);
+    padding: .75rem 1rem;
+    border-radius: 10px;
+    transition: .3s ease;
 }
 
-.mu-notes-btn::before{
-    content:"";
-    position:absolute;
-    inset:0;
-    background:rgba(255,255,255,.12);
-    transform:translateX(-100%);
-    transition:.5s;
-}
-
-.mu-notes-btn:hover::before{
-    transform:translateX(0);
-}
+/* Hover */
 
 .mu-notes-btn:hover{
-    transform:translateY(-4px);
-    box-shadow:0 15px 30px rgba(220,20,60,.25);
+    color:#fff;
+    background:rgba(255,255,255,.05);
 }
 
-.mu-notes-btn span{
-    position:relative;
-    z-index:2;
+/* Active Page */
+
+.mu-notes-btn.active{
+    color:#fff;
+    background:linear-gradient(90deg,#003893,#DC143C);
+    box-shadow:0 8px 20px rgba(0,56,147,.25);
 }
 
-/* Animated Live Dot */
+/* Underline */
 
 .mu-notes-btn::after{
     content:"";
-    width:8px;
-    height:8px;
-    background:#ff4d4d;
-    border-radius:50%;
-    margin-left:8px;
-    box-shadow:0 0 10px #ff4d4d;
-    animation:livePulse 1.6s infinite;
+    position:absolute;
+    left:50%;
+    bottom:-6px;
+    width:0;
+    height:2px;
+    background:linear-gradient(90deg,#003893,#DC143C);
+    transition:.3s;
+    transform:translateX(-50%);
 }
 
-@keyframes livePulse{
-
-    0%{
-        transform:scale(1);
-        opacity:1;
-    }
-
-    50%{
-        transform:scale(1.6);
-        opacity:.4;
-    }
-
-    100%{
-        transform:scale(1);
-        opacity:1;
-    }
-
+.mu-notes-btn:hover::after,
+.mu-notes-btn.active::after{
+    width:70%;
 }
+
+
 /* ---------- Skills ---------- */
 .skills-table{
   border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
