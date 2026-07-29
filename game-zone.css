@@ -371,6 +371,39 @@ body.game-zone-body {
   text-shadow: 0 0 12px rgba(220, 20, 60, 0.6);
 }
 
+/* Difficulty Selector Styling */
+.ttt-difficulty-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+  font-family: var(--font-heading, sans-serif);
+}
+
+.ttt-difficulty-wrapper label {
+  color: var(--text-muted, #aaa);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.ttt-difficulty-wrapper select {
+  background: rgba(0, 0, 0, 0.4);
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.ttt-difficulty-wrapper select:hover,
+.ttt-difficulty-wrapper select:focus {
+  border-color: var(--neon-cyan, #00d4ff);
+}
+
 /* ==========================================================================
    GAME 2: Rock Paper Scissors Specifics
    ========================================================================== */
