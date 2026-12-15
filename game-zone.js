@@ -322,7 +322,7 @@ function initGuessNumber() {
 
   submitBtn.addEventListener('click', handleGuess);
 
-  input.addEventListener('keypress', (e) => {
+  input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') handleGuess();
   });
 

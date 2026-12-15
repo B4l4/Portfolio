@@ -1,0 +1,98 @@
+/* ===== Animation layer — loads after style.css / game-zone.css ===== */
+html{scroll-padding-top:84px}
+.wrap{width:100%;max-width:1120px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;grid-column:1/-1}
+@media(max-width:992px){.hero-grid{grid-template-columns:1fr}}
+.about,.contact{background:rgba(24,24,41,.55)}
+.gz-card,.gz-hero-section{padding:0} /* style.css section{padding:120px} was leaking into games.html */
+
+/* ambient background */
+.bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bg-orbs span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.35;animation:drift 22s ease-in-out infinite alternate}
+.bg-orbs span:nth-child(1){width:480px;height:480px;background:#0070f3;top:-120px;left:-120px}
+.bg-orbs span:nth-child(2){width:420px;height:420px;background:#ff007a;bottom:-140px;right:-100px;animation-duration:28s;opacity:.25}
+.bg-orbs span:nth-child(3){width:320px;height:320px;background:#00d4ff;top:45%;left:55%;animation-duration:34s;opacity:.15}
+@keyframes drift{to{transform:translate(90px,70px) scale(1.15)}}
+.cursor-glow{position:fixed;top:0;left:0;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(0,212,255,.10),transparent 65%);opacity:0;transition:opacity .4s}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:1100;transform-origin:0 50%;transform:scaleX(0);
+  background:linear-gradient(90deg,var(--blue,#00d4ff),var(--red,#ff007a))}
+
+/* header */
+header{transition:background .3s,box-shadow .3s}
+header nav{transition:padding .3s}
+header.scrolled{background:rgba(18,18,28,.92);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+header.scrolled nav{padding-top:12px;padding-bottom:12px}
+.logo,.gz-logo{transition:transform .3s}
+.logo:hover,.gz-logo:hover{transform:scale(1.08) rotate(-3deg)}
+.burger span{transition:transform .3s,opacity .2s}
+.burger.is-open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.is-open span:nth-child(2){opacity:0}
+.burger.is-open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-links.open li{animation:rise .45s both;animation-delay:calc(var(--k,0)*.06s)}
+
+/* hero entrance */
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-grid>div:first-child>*{opacity:0;animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-grid>div:first-child>:nth-child(1){animation-delay:.15s}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.3s}
+.hero-grid>div:first-child>:nth-child(3){animation-delay:.45s}
+.hero-grid>div:first-child>:nth-child(4){animation-delay:.6s}
+.hero-grid>div:last-child{opacity:0;animation:rise 1s .4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero h1 .accent{background:linear-gradient(90deg,var(--blue),var(--red),var(--blue));background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;animation:shift 6s linear infinite}
+@keyframes shift{to{background-position:200% center}}
+.photo-frame{animation:float 6s ease-in-out infinite}
+.photo-frame::after{animation:spin 18s linear infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.terminal-body .line{--i:0;opacity:0;animation:rise .5s forwards;animation-delay:calc(1s + var(--i)*.18s)}
+
+/* scroll reveal + stagger */
+.reveal{transform:translateY(32px) scale(.98);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0s)}
+.reveal.show{transform:none}
+.section-head h2::after{content:"";display:block;height:3px;width:0;margin-top:10px;border-radius:3px;
+  background:linear-gradient(90deg,var(--blue),var(--red));transition:width .9s .35s cubic-bezier(.2,.7,.2,1)}
+.reveal.show h2::after,.reveal.show.section-head h2::after{width:56px}
+.timeline-item::before{animation:ping 2.4s ease-out infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(0,212,255,.6)}100%{box-shadow:0 0 0 14px rgba(0,212,255,0)}}
+
+/* cards: tilt + spotlight */
+.tilt{position:relative}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(0,212,255,.13),transparent 60%)}
+.tilt:hover::after{opacity:1}
+.tilt.done{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px));
+  transition:transform .15s ease-out,box-shadow .25s,border-color .25s;transition-delay:0s}
+.tilt.done:hover{--ty:-4px}
+.skills-row{transition:background .2s,transform .25s}
+.skills-row:not(.head):hover{transform:translateX(6px)}
+.skills-row .cat{transition:transform .25s}
+.skills-row:hover .cat{transform:scale(1.08)}
+
+/* buttons */
+.btn{position:relative;overflow:hidden}
+.btn-primary::after{content:"";position:absolute;inset:0;transform:translateX(-120%) skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transition:transform .6s}
+.btn-primary:hover::after{transform:translateX(120%) skewX(-20deg)}
+.mag{translate:var(--tx,0px) var(--ty2,0px);
+  transition:transform .2s,box-shadow .2s,translate .25s ease-out,background .2s,border-color .2s,color .2s}
+
+/* Game Zone */
+.gz-card.active{animation:cardIn .55s cubic-bezier(.2,.7,.2,1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+.ttt-cell.x,.ttt-cell.o{animation:pop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:none}}
+.badge-pop{animation:badge .5s}
+@keyframes badge{40%{transform:scale(1.08)}}
+.flip{display:inline-block;animation:flip .5s}
+@keyframes flip{from{transform:rotateY(90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+.rps-btn:active,.ttt-cell:active{transform:scale(.9)}
+.confetti{position:fixed;top:-20px;width:8px;height:12px;z-index:2000;pointer-events:none;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--cx),105vh) rotate(720deg);opacity:0}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
