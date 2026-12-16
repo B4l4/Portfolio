@@ -39,7 +39,7 @@
         <span class="gz-status-text">Interactive Terminal & Bot Sandbox</span>
       </div>
       <h1 class="gz-title">Dev Arcade <span>Game Zone</span></h1>
-      <p class="gz-subtitle">Take a break from looking at my code. Test your skills against my AI bots in three classic mini-games!</p>
+      <p class="gz-subtitle">Take a break from looking at my code. Test your skills against my AI bots in six mini-games!</p>
     </section>
 
     <!-- Game Selector Navigation Tabs -->
@@ -70,6 +70,10 @@
     
     <!-- Difficulty Selector Dropdown -->
     <div class="ttt-difficulty-wrapper">
+      <label for="ttt-mode">Mode:</label>
+      <select id="ttt-mode"><option value="bot">1 Player (vs Bot)</option><option value="2p">2 Players</option></select>
+    </div>
+    <div class="ttt-difficulty-wrapper" id="ttt-diff-wrap">
       <label for="ttt-difficulty">Difficulty:</label>
       <select id="ttt-difficulty">
         <option value="easy">Easy</option>
@@ -156,6 +160,8 @@
 
   <!-- JavaScript -->
   <script src="game-zone.js"></script>
+  <script src="games-extra.js"></script>
   <script src="animations.js"></script>
+  <script src="animations-plus.js"></script>
 </body>
 </html>

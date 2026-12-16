@@ -98,7 +98,7 @@
   }
   $$('.gz-status-badge').forEach(b => new MutationObserver(() => {
     retrigger(b, 'badge-pop');
-    if(/beat the bot|correct|point for you|solved/i.test(b.textContent)) confetti();
+    if(/beat the bot|correct|point for you|solved|you win|you won|player [a-z0-9]+ wins|made 2048/i.test(b.textContent)) confetti();
   }).observe(b, {childList:true, characterData:true, subtree:true}));
   ['rps-user-choice','rps-bot-choice'].forEach(id => {
     const el = document.getElementById(id);

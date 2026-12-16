@@ -39,6 +39,9 @@ function initTicTacToe() {
   let board = ['', '', '', '', '', '', '', '', ''];
   let isGameActive = true;
   let isBotThinking = false;
+  let turn = 'X';
+  const modeSelect = document.getElementById('ttt-mode');
+  const diffWrap = document.getElementById('ttt-diff-wrap');
 
   const winConditions = [
     [0, 1, 2], [3, 4, 5], [6, 7, 8], // Rows
@@ -51,41 +54,56 @@ function initTicTacToe() {
   });
 
   restartBtn.addEventListener('click', resetBoard);
+  restartBtn.addEventListener('click', syncStatus);
+  if (modeSelect) modeSelect.addEventListener('change', () => {
+    if (diffWrap) diffWrap.style.display = modeSelect.value === '2p' ? 'none' : '';
+    resetBoard(); syncStatus();
+  });
 
   function handleCellClick(cell) {
     const index = parseInt(cell.getAttribute('data-index'));
-
     if (board[index] !== '' || !isGameActive || isBotThinking) return;
+    const twoP = modeSelect && modeSelect.value === '2p';
+    const sym = twoP ? turn : 'X';
+    makeMove(index, sym);
 
-    // Player Move (X)
-    makeMove(index, 'X');
-
-    if (checkWin(board, 'X')) {
-      statusBadge.textContent = ' You Beat the Bot!';
+    if (checkWin(board, sym)) {
+      statusBadge.textContent = twoP ? `Player ${sym} Wins!` : 'You Beat the Bot!';
       statusBadge.style.borderColor = 'var(--neon-cyan)';
+      markWin(sym);
       isGameActive = false;
       return;
     }
-
     if (isBoardFull(board)) {
       statusBadge.textContent = 'Game Draw!';
       statusBadge.style.borderColor = 'var(--text-muted)';
       isGameActive = false;
       return;
     }
-
-    // Bot Move Trigger
+    if (twoP) {
+      turn = sym === 'X' ? 'O' : 'X';
+      statusBadge.textContent = `Player ${turn}'s turn`;
+      return;
+    }
     isBotThinking = true;
     statusBadge.textContent = 'Bot thinking...';
     statusBadge.style.borderColor = 'var(--primary-red)';
+    setTimeout(() => { botMove(); }, 400);
+  }
 
-    setTimeout(() => {
-      botMove();
-    }, 400);
+  function markWin(sym) {
+    const line = winConditions.find(c => c.every(i => board[i] === sym));
+    if (line) line.forEach(i => cells[i].classList.add('win'));
+  }
+
+  function syncStatus() {
+    const twoP = modeSelect && modeSelect.value === '2p';
+    statusBadge.textContent = twoP ? "Player X's turn" : 'Your turn (Player X)';
+    statusBadge.style.borderColor = 'var(--neon-cyan)';
   }
 
   function botMove() {
-    if (!isGameActive) return;
+    if (!isGameActive || !isBotThinking) return;
 
     const difficulty = difficultySelect ? difficultySelect.value : 'hard';
     let bestMove = null;
@@ -108,7 +126,8 @@ function initTicTacToe() {
       makeMove(bestMove, 'O');
 
       if (checkWin(board, 'O')) {
-        statusBadge.textContent = ' Bot Wins!';
+        statusBadge.textContent = 'Bot Wins!';
+        markWin('O');
         statusBadge.style.borderColor = 'var(--primary-red)';
         isGameActive = false;
       } else if (isBoardFull(board)) {
@@ -228,6 +247,7 @@ function initTicTacToe() {
   }
 
   function resetBoard() {
+    turn = 'X';
     board = ['', '', '', '', '', '', '', '', ''];
     isGameActive = true;
     isBotThinking = false;
@@ -235,7 +255,7 @@ function initTicTacToe() {
     statusBadge.style.borderColor = 'var(--neon-cyan)';
     cells.forEach(cell => {
       cell.textContent = '';
-      cell.classList.remove('x', 'o');
+      cell.classList.remove('x', 'o', 'win');
     });
   }
 }

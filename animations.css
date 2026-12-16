@@ -96,3 +96,54 @@ header.scrolled nav{padding-top:12px;padding-bottom:12px}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ===== v3: extra effects ===== */
+body{animation:pageIn .7s ease both}
+@keyframes pageIn{from{opacity:0}}
+.particles{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.photo-frame{translate:calc(var(--px,0)*18px) calc(var(--py,0)*18px)}
+.terminal{translate:calc(var(--px,0)*-12px) calc(var(--py,0)*-12px);transition:translate .3s ease-out}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:rgba(255,255,255,.02);padding:14px 0;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;width:max-content;animation:marq 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:var(--font-mono);font-size:14px;color:var(--ink-soft);white-space:nowrap;padding-right:48px}
+.track span::before{content:"◆";color:var(--red);margin-right:48px}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* Game Zone: tabs + new games */
+.gz-selector-bar{flex-wrap:wrap;max-width:760px}
+@media(min-width:601px){.gz-tab-btn{flex:1 1 30%}}
+.ttt-cell.win{animation:winPulse .7s infinite alternate;background:rgba(39,201,63,.18);border-color:#27c93f}
+@keyframes winPulse{to{box-shadow:0 0 18px 3px rgba(255,255,255,.55);transform:scale(1.06)}}
+.hint{color:var(--text-muted);font-family:var(--font-code);font-size:.75rem}
+.g48-top{display:flex;gap:24px;font-family:var(--font-code);color:var(--text-muted);font-size:.9rem}
+.g48-top b{color:#fff}
+.g48-board{position:relative;width:min(100%,340px);aspect-ratio:1;background:rgba(0,0,0,.35);border:1px solid var(--glass-border);border-radius:14px;touch-action:none}
+.g48-bg,.g48-tile{position:absolute;width:21.25%;height:21.25%;left:calc(3% + var(--c)*24.25%);top:calc(3% + var(--r)*24.25%);border-radius:10px}
+.g48-bg{background:rgba(255,255,255,.04)}
+.g48-tile{display:flex;align-items:center;justify-content:center;font:700 clamp(1.1rem,5vw,1.7rem) var(--font-heading);color:#fff;
+  background:linear-gradient(135deg,hsl(var(--h) 90% 55%),hsl(calc(var(--h) + 40) 90% 45%));box-shadow:0 0 14px hsl(var(--h) 90% 55%/.45);
+  transition:left .13s ease-out,top .13s ease-out}
+.g48-tile.new{animation:pop .28s cubic-bezier(.3,1.6,.5,1)}
+.g48-tile.merge{animation:bump .22s}
+@keyframes bump{50%{transform:scale(1.25)}}
+.c4-board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;padding:10px;width:min(100%,380px);border-radius:14px;
+  background:linear-gradient(135deg,#003893,#0a1f5c);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.c4-col{display:grid;gap:6px;background:none;border:none;cursor:pointer;padding:0;border-radius:10px;transition:background .2s}
+.c4-col:hover{background:rgba(255,255,255,.12)}
+.c4-cell{aspect-ratio:1;border-radius:50%;background:#0b0b18;box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+.c4-cell.p1,.c4-cell.p2{animation:drop .55s cubic-bezier(.45,0,.75,.55)}
+.c4-cell.p1{background:radial-gradient(circle at 30% 30%,#8cecff,#00a9d6)}
+.c4-cell.p2{background:radial-gradient(circle at 30% 30%,#ff8cc4,#d6006a)}
+@keyframes drop{0%{transform:translateY(calc((var(--r) + 1)*-118%))}70%{transform:none}85%{transform:translateY(-7%)}100%{transform:none}}
+.c4-cell.w{animation:winPulse .6s infinite alternate}
+.mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(100%,340px)}
+.mem-card{aspect-ratio:1;perspective:600px;background:none;border:none;cursor:pointer;padding:0}
+.mem-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .5s}
+.mem-card.flipped .mem-inner{transform:rotateY(180deg)}
+.mem-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;border:1px solid var(--glass-border);color:#fff}
+.mem-front{background:linear-gradient(135deg,var(--primary-blue),var(--primary-red));font-family:var(--font-heading)}
+.mem-back{transform:rotateY(180deg);background:rgba(255,255,255,.08)}
+.mem-card:hover .mem-front{filter:brightness(1.25)}
+.mem-card.matched .mem-back{box-shadow:0 0 16px #27c93f;border-color:#27c93f}
